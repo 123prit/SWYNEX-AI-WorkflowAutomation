@@ -1,0 +1,8 @@
+test_id,type,input,expected,observed,result,evidence
+TC1,normal,"EVENT-0003,LEAD-0003,Enterprise,open,1",ASSIGNED,ASSIGNED,PASS,"owner=Swynex Senior Account Executive; status=open, attempt<3"
+TC2,missing input,"EVENT-9001,LEAD-9001,,open,1",QUARANTINE,QUARANTINE,PASS,owner=Swynex Human Review Queue; Missing/invalid: segment
+TC3,constraint violation,"EVENT-9002,LEAD-9002,Small business,pending,5",QUARANTINE,QUARANTINE,PASS,owner=Swynex Human Review Queue; Missing/invalid: attempt
+TC4,unknown status,"EVENT-9003,LEAD-9003,Enterprise,won,1",QUARANTINE,QUARANTINE,PASS,owner=Swynex Human Review Queue; Missing/invalid: status
+TC5,attempt limit,"EVENT-9004,LEAD-9004,Mid-market,open,3",ESCALATED,ESCALATED,PASS,owner=Swynex Sales Manager; open/pending at attempt limit 3
+TC6-pass1,first delivery,"EVENT-9005,LEAD-9005,Enterprise,open,1",ASSIGNED,ASSIGNED,PASS,"owner=Swynex Senior Account Executive; status=open, attempt<3"
+TC6-pass2,duplicate delivery,"EVENT-9005,LEAD-9005,Enterprise,open,1",QUARANTINE,QUARANTINE,PASS,owner=Swynex Human Review Queue; Duplicate event_id

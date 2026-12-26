@@ -1,0 +1,9 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,200 ASSIGNED,200 ASSIGNED,PASS,status=open; EVENT-9001 in mock /crm: True
+T02,Missing or empty input,400 QUARANTINE,400 QUARANTINE,PASS,Empty or invalid JSON
+T03,Constraint violation,422 QUARANTINE,422 QUARANTINE,PASS,Missing/invalid: attempt
+T04,Duplicate event,409 QUARANTINE,409 QUARANTINE,PASS,Duplicate event_id
+T05,Missing segment,422 QUARANTINE,422 QUARANTINE,PASS,Missing/invalid: segment
+T06,Escalation notifies,200 ESCALATED,200 ESCALATED,PASS,attempt limit reached; EVENT-9004 in mock /notify: True
+T07,Mock service down,502 ASSIGNED,502 ASSIGNED,PASS,"Mock service unavailable, send again"
+T08,Resend after recovery,200 ASSIGNED,200 ASSIGNED,PASS,status=open; EVENT-9005 in mock /crm: True

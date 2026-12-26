@@ -1,0 +1,9 @@
+T01 200 ASSIGNED | 200 ASSIGNED PASS | status=open; EVENT-9001 in mock /crm: True
+T02 400 QUARANTINE | 400 QUARANTINE PASS | Empty or invalid JSON
+T03 422 QUARANTINE | 422 QUARANTINE PASS | Missing/invalid: attempt
+T04 409 QUARANTINE | 409 QUARANTINE PASS | Duplicate event_id
+T05 422 QUARANTINE | 422 QUARANTINE PASS | Missing/invalid: segment
+T06 200 ESCALATED | 200 ESCALATED PASS | attempt limit reached; EVENT-9004 in mock /notify: True
+T07 502 ASSIGNED | 502 ASSIGNED PASS | Mock service unavailable, send again
+T08 200 ASSIGNED | 200 ASSIGNED PASS | status=open; EVENT-9005 in mock /crm: True
+{'CLOSED': 9, 'RETRY': 5, 'ESCALATED': 5, 'ASSIGNED': 5} CRM: 15 notifications: 5
